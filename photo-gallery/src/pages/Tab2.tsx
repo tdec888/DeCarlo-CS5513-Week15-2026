@@ -4,6 +4,10 @@ import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonFab, IonFabBut
 // add icons import to {camera}
 import { camera } from 'ionicons/icons';
 
+// This imports the custom hook created in custom folder /hooks
+import {usePhotoGallery } from '../hooks/usePhotoGallery';
+import './tab2.css';
+
 //below import commented out per tutorial for photo gallery
 //import ExploreContainer from '../components/ExploreContainer';
 import './Tab2.css';
@@ -15,6 +19,10 @@ import './Tab2.css';
 // ion content is for visual aspects
 // add floating camera button with ionicon and ion fab
 const Tab2: React.FC = () => {
+
+  const { addNewToGallery } = usePhotoGallery(); 
+
+  // call the custom hook to use the addNewToGallery function   
   return (
     <IonPage>
       <IonHeader>
@@ -31,7 +39,7 @@ const Tab2: React.FC = () => {
 
 
         <IonFab vertical="bottom" horizontal="center" slot="fixed">
-          <IonFabButton>
+          <IonFabButton onClick={() => addNewToGallery()}>
             <IonIcon icon={camera}></IonIcon>
           </IonFabButton>
         </IonFab>
