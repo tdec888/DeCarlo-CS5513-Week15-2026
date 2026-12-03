@@ -1,6 +1,18 @@
 
 //change imports to include ionfab
-import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonFab, IonFabButton, IonIcon } from '@ionic/react';
+import { IonContent,
+   IonHeader,
+   IonPage, 
+   IonTitle, 
+   IonToolbar, 
+   IonFab, 
+   IonFabButton, 
+   IonIcon, 
+  IonGrid,
+  IonRow,
+  IonCol,
+  
+  } from '@ionic/react';
 // add icons import to {camera}
 import { camera } from 'ionicons/icons';
 
@@ -20,7 +32,7 @@ import './Tab2.css';
 // add floating camera button with ionicon and ion fab
 const Tab2: React.FC = () => {
 
-  const { addNewToGallery } = usePhotoGallery(); 
+  const { photos, addNewToGallery } = usePhotoGallery(); 
 
   // call the custom hook to use the addNewToGallery function   
   return (
@@ -36,6 +48,19 @@ const Tab2: React.FC = () => {
             <IonTitle size="large">Tab 2</IonTitle>
           </IonToolbar>
         </IonHeader>
+
+        //add a grid component
+        <IonGrid>
+          <IonRow>
+            {photos.map((photo, index) => (
+              <IonCol size="6" key={index}>
+                 <img src={photo.webviewPath} alt={`Photo ${index + 1}`} loading="lazy" />
+              </IonCol>
+
+                ))}
+
+              </IonRow>
+              </IonGrid>
 
 
         <IonFab vertical="bottom" horizontal="center" slot="fixed">
