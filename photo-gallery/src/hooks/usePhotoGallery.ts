@@ -7,11 +7,16 @@ import { isPlatform } from '@ionic/react'; // Import a helper that detects wheth
 import { useState, useEffect } from 'react'; // Import React hooks for managing state and running setup work.
 
 export function usePhotoGallery(): { // Define a custom hook and the shape of the object it returns.
+  
+  
   addNewToGallery: () => Promise<void>; // Declare the async method that captures and saves a photo.
+  
+  deletePhoto: (photo: UserPhoto) => Promise<void>;
+  
   photos: UserPhoto[]; // Declare the array of photo records returned by the hook.
 } { // Begin the custom hook's implementation.
   const [photos, setPhotos] = useState<UserPhoto[]>([]); // Store the gallery photos in state, initially as an empty list.
-
+  
   const PHOTO_STORAGE = 'photos'; // Set the Preferences key where the photo list is stored.
 
   useEffect(() => { // Run this setup effect after the component first renders.
@@ -30,6 +35,9 @@ export function usePhotoGallery(): { // Define a custom hook and the shape of th
         } // Finish restoring the display URL for each saved photo.
       } // Finish the web-only restoration branch.
 
+    
+
+        
       setPhotos(photosInPreferences); // Put all restored photo records into React state.
     }; // Finish defining the saved-photo loader.
 
@@ -104,8 +112,29 @@ export function usePhotoGallery(): { // Define a custom hook and the shape of th
     }); // Finish constructing and returning the conversion Promise.
   }; // Finish defining the URI-to-base64 helper.
 
+  
+  // CHANGE: Add `deletePhoto()` method
+    const deletePhoto = async (photo: UserPhoto) => {
+    // Remove this photo from the Photos reference data array
+    const newPhotos = photos.filter((p) => p.filepath !== photo.filepath);
+
+    // Update photos array cache by overwriting the existing photo array
+    Preferences.set({ key: PHOTO_STORAGE, value: JSON.stringify(newPhotos) });
+
+    // Delete photo file from filesystem
+    const filename = photo.filepath.slice(photo.filepath.lastIndexOf('/') + 1);
+    await Filesystem.deleteFile({
+      path: filename,
+      directory: Directory.Data,
+    });
+
+    setPhotos(newPhotos);
+  };
+
+
   return { // Return the hook's state and action to the component that calls it.
     addNewToGallery, // Expose the photo-capture function.
+    deletePhoto,
     photos, // Expose the current photo list.
   }; // Finish the returned object.
 } // Finish the custom hook.
