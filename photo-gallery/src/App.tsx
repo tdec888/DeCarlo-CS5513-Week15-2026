@@ -9,7 +9,11 @@ import {
   setupIonicReact,
 } from '@ionic/react';
 import { IonReactRouter } from '@ionic/react-router';
-import { ellipse, square, triangle } from 'ionicons/icons';
+
+// changing imports to include images, squares and trianles
+// instead of ellipse square and triangle
+import { images, square, triangle } from 'ionicons/icons';
+// import { ellipse, square, triangle } from 'ionicons/icons';
 import { Navigate, Route } from 'react-router-dom';
 
 import Tab1 from './pages/Tab1';
@@ -64,8 +68,8 @@ const App: React.FC = () => (
             <IonLabel>Tab 1</IonLabel>
           </IonTabButton>
           <IonTabButton tab="tab2" href="/tab2">
-            <IonIcon aria-hidden="true" icon={ellipse} />
-            <IonLabel>Tab 2</IonLabel>
+            <IonIcon aria-hidden="true" icon={images} />
+            <IonLabel>Photos</IonLabel>
           </IonTabButton>
           <IonTabButton tab="tab3" href="/tab3">
             <IonIcon aria-hidden="true" icon={square} />
